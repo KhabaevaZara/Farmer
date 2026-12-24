@@ -26,4 +26,25 @@ class PageFarm(tk.Frame):
             self, width=360, height=360, bg="#AED6F1",
             highlightthickness=2, highlightbackground="#7E5109"
         )
+        
         self.canvas.pack(pady=8)
+        self.plot_rects = {}
+        pad = 10
+        gap = 10
+        for r in range(3):
+            for c in range(3):
+                x1 = pad + c * (self.plot_size + gap)
+                y1 = pad + r * (self.plot_size + gap)
+                x2 = x1 + self.plot_size
+                y2 = y1 + self.plot_size
+                tag = f"plot_{r}_{c}"
+                self.canvas.create_rectangle(
+                    x1, y1, x2, y2,
+                    fill="#8B4513", outline="#5D3A1A", width=2,
+                    tags=(tag,), cursor="hand2"
+                )
+                self.canvas.tag_bind(
+                    tag, "<Button>",
+                    lambda e, rr=r, cc=c: self.click_plot(rr, cc)
+                )
+                self.plot_rects[(r, c)] = (x1, y1)
