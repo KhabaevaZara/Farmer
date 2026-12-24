@@ -79,3 +79,15 @@ class PageFarm(tk.Frame):
             self.plots[r][c] = 0
             self.draw_plot(r, c)
             self.update_stats()
+
+            
+    def schedule_grow(self, r, c):
+        key = (r, c)
+        if key in self.grow_timers:
+            try:
+                self.after_cancel(self.grow_timers[key])
+            except Exception:
+                pass
+        self.grow_timers[key] = self.after(
+            GROW_TIME, lambda: self.advance(r, c)
+        )
