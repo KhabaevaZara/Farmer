@@ -61,9 +61,21 @@ class PageFarm(tk.Frame):
             font=("Arial", 10), bg="#F9E79F", fg="#7E5109"
         ).pack(pady=(0, 10))
 
-        
+
     def update_header(self):
         self.header.config(text=f"Ферма · {self.app.state.player_name}")
 
     def update_stats(self):
         self.stats_label.config(text=f"Монеты: {self.app.state.coins}")
+
+    def click_plot(self, r, c):
+        stage = self.plots[r][c]
+        if stage == 0:                     
+            self.plots[r][c] = 1
+            self.draw_plot(r, c)
+            self.schedule_grow(r, c)
+        elif stage == 3:                   
+            self.app.state.coins += 10
+            self.plots[r][c] = 0
+            self.draw_plot(r, c)
+            self.update_stats()
