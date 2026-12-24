@@ -82,9 +82,6 @@ PLOT_SPRITES = {
     ],
 }
 
-
-
-
 def draw_sprite(canvas, sprite, x, y, pixel=8):
     for row, line in enumerate(sprite):
         for col, ch in enumerate(line):
