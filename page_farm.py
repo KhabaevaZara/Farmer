@@ -128,3 +128,12 @@ class PageFarm(tk.Frame):
                     fill=color, outline=color,
                     tags=(tag, plot_tag)
                 )
+                
+    def destroy(self):
+        for timer in self.grow_timers.values():
+            try:
+                self.after_cancel(timer)
+            except Exception:
+                pass
+        self.grow_timers.clear()
+        super().destroy()
