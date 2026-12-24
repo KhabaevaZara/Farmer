@@ -128,7 +128,7 @@ class PageFarm(tk.Frame):
                     fill=color, outline=color,
                     tags=(tag, plot_tag)
                 )
-                
+
     def destroy(self):
         for timer in self.grow_timers.values():
             try:
@@ -137,3 +137,4 @@ class PageFarm(tk.Frame):
                 pass
         self.grow_timers.clear()
         super().destroy()
+    

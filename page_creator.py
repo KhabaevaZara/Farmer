@@ -53,8 +53,4 @@ class PageCreate(tk.Frame):
 
         self.app.state.player_name = name
         self.start_btn.config(text="Загрузка...", bg="#F39C12")
-
-        if hasattr(self.app, "show_farm"):
-            self.after(200, self.app.show_farm)
-        else:
-            print("Имя героя:", name)
+        self.app.after(200, self.app.show_farm)
