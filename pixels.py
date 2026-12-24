@@ -6,6 +6,8 @@ PALITRA = {
     'D': '#2980B9',
     'E': '#FFFFFF',
     'J': '#F1C40F',
+    'G': '#27AE60',   
+    'R': '#E74C3C', 
 }
 
 FARMER = [

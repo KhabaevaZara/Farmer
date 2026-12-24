@@ -1,7 +1,7 @@
 import tkinter as tk
 from pixels import PLOT_SPRITES, PALITRA
 
-GROW_TIME = 3000  
+GROW_TIME = 3000
 
 
 class PageFarm(tk.Frame):
@@ -9,7 +9,7 @@ class PageFarm(tk.Frame):
     def __init__(self, master, app):
         super().__init__(master, bg="#F9E79F")
         self.app = app
-        self.plots = [[0] * 3 for _ in range(3)] 
+        self.plots = [[0] * 3 for _ in range(3)]
         self.grow_timers = {}
         self.plot_size = 100
         self.build()
@@ -24,10 +24,11 @@ class PageFarm(tk.Frame):
 
         self.canvas = tk.Canvas(
             self, width=360, height=360, bg="#AED6F1",
-            highlightthickness=2, highlightbackground="#7E5109"
+            highlightthickness=2, highlightbackground="#7E5109",
+            cursor="hand2"
         )
-
         self.canvas.pack(pady=8)
+
         self.plot_rects = {}
         pad = 10
         gap = 10
@@ -38,17 +39,17 @@ class PageFarm(tk.Frame):
                 x2 = x1 + self.plot_size
                 y2 = y1 + self.plot_size
                 tag = f"plot_{r}_{c}"
-        self.canvas.create_rectangle(
+                self.canvas.create_rectangle(
                     x1, y1, x2, y2,
                     fill="#8B4513", outline="#5D3A1A", width=2,
-                    tags=(tag,), cursor="hand2"
+                    tags=(tag,)
                 )
-        self.canvas.tag_bind(
-            tag, "<Button>",
-            lambda e, rr=r, cc=c: self.click_plot(rr, cc)
+                self.canvas.tag_bind(
+                    tag, "<Button>",
+                    lambda e, rr=r, cc=c: self.click_plot(rr, cc)
                 )
-        
-        self.plot_rects[(r, c)] = (x1, y1)
+                self.plot_rects[(r, c)] = (x1, y1)
+
         self.stats_label = tk.Label(
             self, text="", font=("Arial", 14, "bold"),
             bg="#F9E79F", fg="#7E5109"
@@ -61,7 +62,6 @@ class PageFarm(tk.Frame):
             font=("Arial", 10), bg="#F9E79F", fg="#7E5109"
         ).pack(pady=(0, 10))
 
-
     def update_header(self):
         self.header.config(text=f"Ферма · {self.app.state.player_name}")
 
@@ -70,16 +70,15 @@ class PageFarm(tk.Frame):
 
     def click_plot(self, r, c):
         stage = self.plots[r][c]
-        if stage == 0:                     
+        if stage == 0:
             self.plots[r][c] = 1
             self.draw_plot(r, c)
             self.schedule_grow(r, c)
-        elif stage == 3:                   
+        elif stage == 3:
             self.app.state.coins += 10
             self.plots[r][c] = 0
             self.draw_plot(r, c)
             self.update_stats()
-
 
     def schedule_grow(self, r, c):
         key = (r, c)
@@ -91,6 +90,7 @@ class PageFarm(tk.Frame):
         self.grow_timers[key] = self.after(
             GROW_TIME, lambda: self.advance(r, c)
         )
+
     def advance(self, r, c):
         stage = self.plots[r][c]
         if stage == 0 or stage >= 3:
@@ -137,4 +137,3 @@ class PageFarm(tk.Frame):
                 pass
         self.grow_timers.clear()
         super().destroy()
-    
