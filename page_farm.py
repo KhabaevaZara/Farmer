@@ -13,3 +13,17 @@ class PageFarm(tk.Frame):
         self.grow_timers = {}
         self.plot_size = 100
         self.build()
+
+    def build(self):
+        self.header = tk.Label(
+            self, text="", font=("Arial", 16, "bold"),
+            bg="#F9E79F", fg="#7E5109"
+        )
+        self.header.pack(pady=(12, 8))
+        self.update_header()
+
+        self.canvas = tk.Canvas(
+            self, width=360, height=360, bg="#AED6F1",
+            highlightthickness=2, highlightbackground="#7E5109"
+        )
+        self.canvas.pack(pady=8)
