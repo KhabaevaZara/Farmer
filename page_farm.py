@@ -60,3 +60,10 @@ class PageFarm(tk.Frame):
             self, text="Кликни по грядке: посадить → вырастет → собрать урожай",
             font=("Arial", 10), bg="#F9E79F", fg="#7E5109"
         ).pack(pady=(0, 10))
+
+        
+    def update_header(self):
+        self.header.config(text=f"Ферма · {self.app.state.player_name}")
+
+    def update_stats(self):
+        self.stats_label.config(text=f"Монеты: {self.app.state.coins}")
