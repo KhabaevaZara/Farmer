@@ -80,7 +80,7 @@ class PageFarm(tk.Frame):
             self.draw_plot(r, c)
             self.update_stats()
 
-            
+
     def schedule_grow(self, r, c):
         key = (r, c)
         if key in self.grow_timers:
@@ -91,3 +91,40 @@ class PageFarm(tk.Frame):
         self.grow_timers[key] = self.after(
             GROW_TIME, lambda: self.advance(r, c)
         )
+    def advance(self, r, c):
+        stage = self.plots[r][c]
+        if stage == 0 or stage >= 3:
+            return
+        self.plots[r][c] = stage + 1
+        self.draw_plot(r, c)
+        if self.plots[r][c] < 3:
+            self.schedule_grow(r, c)
+        else:
+            self.grow_timers.pop((r, c), None)
+
+    def draw_plot(self, r, c):
+        stage = self.plots[r][c]
+        x1, y1 = self.plot_rects[(r, c)]
+        tag = f"sprite_{r}_{c}"
+        plot_tag = f"plot_{r}_{c}"
+        self.canvas.delete(tag)
+        if stage == 0:
+            return
+        sprite = PLOT_SPRITES[stage]
+        pixel = 10
+        sprite_w = len(sprite[0]) * pixel
+        sprite_h = len(sprite) * pixel
+        sx = x1 + (self.plot_size - sprite_w) // 2
+        sy = y1 + (self.plot_size - sprite_h) // 2
+        for row, line in enumerate(sprite):
+            for col, ch in enumerate(line):
+                color = PALITRA.get(ch)
+                if color is None:
+                    continue
+                px1 = sx + col * pixel
+                py1 = sy + row * pixel
+                self.canvas.create_rectangle(
+                    px1, py1, px1 + pixel, py1 + pixel,
+                    fill=color, outline=color,
+                    tags=(tag, plot_tag)
+                )
